@@ -1,0 +1,7 @@
+Section 5.3: the reduced node QP solved by DQP in B&B with propagation and the reduction (P+R).
+
+                                       Obstacle avoidance  Soft walls
+---------------------------------------------------------------------
+Variables without cost (regularized)            31 of 125   40 of 144
+Proximal-point iterations per node QP                 1.6         3.3
+Groups without a fit                                    0           0

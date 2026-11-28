@@ -1,0 +1,12 @@
+Table 7: Closed-loop solve times and share of solves within the sampling period.
+
+                                 Gurobi MIQP    B&B  B&B, P+C  B&B, P+R
+-----------------------------------------------------------------------
+Obstacle avoidance, dt = 250 ms                                        
+  Median [ms]                           95.1   90.8      12.6       2.0
+  Largest [ms]                         230.0  174.1      35.8       6.3
+  Within dt [%]                        100.0  100.0     100.0     100.0
+Soft walls, dt = 50 ms                                                 
+  Median [ms]                          142.5   64.8       6.0       0.7
+  Largest [ms]                         331.3  789.0      13.6       4.4
+  Within dt [%]                         16.8    0.2     100.0     100.0

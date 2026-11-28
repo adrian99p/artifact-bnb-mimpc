@@ -1,0 +1,14 @@
+Table 5: Original and reduced node QPs with propagation, using Gurobi QP or DQP, on 20 instances per benchmark; speedups over Gurobi MIQP.
+
+Benchmark                    QP     Solver  Var.  Nodes  It./QP  us/QP     ms  Speedup
+--------------------------------------------------------------------------------------
+Obstacle avoidance  Gurobi MIQP                     969                 1,964      1.0
+                       Original  Gurobi QP   365    632      36    591    391      5.1
+                       Original        DQP   365    730      35    530    376      5.4
+                        Reduced  Gurobi QP   125    644      34    743    475      4.3
+                        Reduced        DQP   125    644      10     85     65     30.6
+Soft walls          Gurobi MIQP                     581                 3,554      1.0
+                       Original  Gurobi QP   224    140      91  1,679    213     16.7
+                       Original        DQP   224    142      78    850    118     30.3
+                        Reduced  Gurobi QP   144    144      99  2,599    323     11.1
+                        Reduced        DQP   144    144      33    259     50     72.5

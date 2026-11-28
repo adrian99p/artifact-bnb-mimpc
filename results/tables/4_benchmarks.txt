@@ -1,0 +1,13 @@
+Table 2: Benchmark horizons, sampling periods, MIQP sizes, and cost-free binaries and groups.
+
+                        Obstacle avoidance  Soft walls
+------------------------------------------------------
+Horizon N                               15          20
+Sampling period dt [s]                0.25        0.05
+Variables                              365         224
+Binaries                               255          80
+Cost-free binaries                     241          80
+Groups                      60 blocks of 4     80 lone
+Equalities                             136          80
+Inequalities                           600         456
+Instances                               20          20

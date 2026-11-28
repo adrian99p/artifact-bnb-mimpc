@@ -1,0 +1,8 @@
+Table 3: Total B&B node counts over the 20 instances with Gurobi QP and DQP as the node QP solver.
+
+      Obstacle avoidance, Gurobi QP  Obstacle avoidance, DQP  Soft walls, Gurobi QP  Soft walls, DQP
+----------------------------------------------------------------------------------------------------
+none                          4,469                   90,678                  7,558           17,622
+C                               944                    1,212                  4,400            6,954
+P                             2,429                   21,984                    410              490
+P+C                             632                      730                    140              142

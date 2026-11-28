@@ -1,0 +1,16 @@
+Table 6: Total node counts over 20 instances per benchmark and geometric-mean speedups over Gurobi MIQP, with best-first node selection.
+
+Benchmark                  Rule  Nodes, none  Nodes, P+C  Nodes, P+R  Speedup, none  Speedup, P+C  Speedup, P+R
+---------------------------------------------------------------------------------------------------------------
+Obstacle avoidance  Gurobi MIQP          969                                    1.0                            
+                       BnB-DAQP      227,249                                   0.03                            
+                             MF        4,469         632         644            1.0           5.1          30.6
+                             FF        9,482         794         792            0.5           4.4          26.1
+                             PC       11,765         676         672            0.4           4.6          26.2
+                             RE        2,304         327         242            0.3           2.3          14.1
+Soft walls          Gurobi MIQP          581                                    1.0                            
+                       BnB-DAQP        2,112                                    4.2                            
+                             MF        7,558         140         144            0.5          16.7          72.5
+                             FF        2,164         140         140            1.7          16.5          71.7
+                             PC        8,056         140         144            0.5          16.5          72.0
+                             RE          446          28          28            1.1          16.2          69.4

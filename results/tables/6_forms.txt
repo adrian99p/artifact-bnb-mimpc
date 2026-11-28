@@ -1,0 +1,7 @@
+Table 4: Total B&B node counts and propagation times per node; completion is enabled in all cases.
+
+Form       Obstacle avoidance, nodes  Obstacle avoidance, us/node  Soft walls, nodes  Soft walls, us/node
+---------------------------------------------------------------------------------------------------------
+Sparse                           632                           19                314                   18
+Condensed                        686                           19                244                   70
+Full                             632                           54                140                  140

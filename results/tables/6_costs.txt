@@ -1,0 +1,9 @@
+Table 1: Time per call for the components and time per node QP solve with Gurobi's dual simplex method, in us.
+
+                         Obstacle avoidance  Soft walls
+-------------------------------------------------------
+Node QP                             413-591   874-1,679
+Propagation, per node                 14-19      92-140
+Completion                               21          18
+Reduced right-hand side                   5           6
+Fit                                      19          11
