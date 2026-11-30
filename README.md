@@ -35,13 +35,13 @@ runs every script in the order of their numbers, in about 1.5 h; each also runs 
 | `1_artifact.py` | Figure 1 | seconds |
 | `2_genuine.py` | Figure 2 | seconds |
 | `3_reduction.py` | Figure 3 | seconds |
-| `4_benchmarks.py` | Figures 4 and 5, Table 2 | seconds |
-| `5_root.py` | Figures 6 and 7 | under 1 min |
-| `6_ablation.py` | Figure 8, Tables 3, 4 and 5 | about 35 min |
+| `4_benchmarks.py` | Figure 4, Table 2 | seconds |
+| `5_root.py` | Figures 5 and 6 | under 1 min |
+| `6_ablation.py` | Figure 7, Tables 3, 4 and 5 | about 35 min |
 | `6_costs.py` | Table 1, numbers of Section 5.3 | about 1 min |
-| `7_branching_selection.py` | Figure 9, Table 6 | (uses the run of script 6) |
-| `8_horizon.py` | Figure 10 | about 25 min |
-| `9_closed_loop.py` | Figure 11, Table 7 | about 30 min |
+| `7_branching_selection.py` | Figure 8, Table 6 | (uses the run of script 6) |
+| `8_horizon.py` | Figure 9 | about 25 min |
+| `9_closed_loop.py` | Figure 10, Table 7 | about 30 min |
 
 Scripts 6 to 9 time the solvers (median over five runs per instance, Section 7.1). Their results are stored in
 `results/data/`, and the scripts make the figures and tables from these files in seconds. Delete a file to run its

@@ -1,4 +1,4 @@
-"""Figures 8 to 11: B&B node counts and runtimes."""
+"""Figures 7 to 10: B&B node counts and runtimes."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -24,7 +24,7 @@ def _above(ax: plt.Axes, x: float, text: str, **kwargs) -> None:
 
 
 def ablation(panels: dict[str, dict[str, list[dict]]]) -> plt.Figure:
-    """Figure 8: nodes per instance of each variant (panels: title -> label -> runs), with the geometric-mean
+    """Figure 7: nodes per instance of each variant (panels: title -> label -> runs), with the geometric-mean
     reduction of nodes and runtime over the first variant above it; one panel per benchmark."""
     rng = np.random.default_rng(0)
     fig, axes = plt.subplots(len(panels), 1, figsize=(COLUMN, 1.45 * len(panels)), squeeze=False)
@@ -52,7 +52,7 @@ def ablation(panels: dict[str, dict[str, list[dict]]]) -> plt.Figure:
 def grid(panels: dict[str, dict[str, list[dict]]], variants: dict[tuple[str, str], tuple[str, ...]],
          references: dict[str, tuple[str, str]],
          labels: tuple[str, ...] = ("Without", "Propagation + completion", "Propagation + reduction")) -> plt.Figure:
-    """Figure 9: runtimes of each branching rule and node selection (variants: (rule, selection) -> solver names),
+    """Figure 8: runtimes of each branching rule and node selection (variants: (rule, selection) -> solver names),
     one box per variant, with the reference solvers on the left (references: tick label -> (solver, color)) and the
     geometric-mean speedup of the last variant over the first reference above; panels: title -> runs by solver."""
     n = len(labels)
@@ -110,7 +110,7 @@ def grid(panels: dict[str, dict[str, list[dict]]], variants: dict[tuple[str, str
 
 
 def horizon(panels: dict[str, dict[int, dict[str, list[dict]]]], series: dict[str, tuple[str, str]]) -> plt.Figure:
-    """Figure 10: median runtime over the instances against the horizon, with the interquartile range as a band,
+    """Figure 9: median runtime over the instances against the horizon, with the interquartile range as a band,
     per series (label -> (color, marker)); panels: title -> horizon -> label -> runs."""
     fig, axes = plt.subplots(len(panels), 1, figsize=(COLUMN, 1.45 * len(panels)), squeeze=False)
     for k, (ax, (name, by_horizon)) in enumerate(zip(axes[:, 0], panels.items())):
@@ -138,7 +138,7 @@ def horizon(panels: dict[str, dict[int, dict[str, list[dict]]]], series: dict[st
 
 def closed_loop(panels: dict[str, tuple[dict[str, list[dict]], float]],
                 series: dict[str, tuple[str, str]]) -> plt.Figure:
-    """Figure 11, one row per benchmark (panels: title -> (label -> runs, sampling period [ms])): left, the
+    """Figure 10, one row per benchmark (panels: title -> (label -> runs, sampling period [ms])): left, the
     distribution of the solve time over all sampling instants; right, the median over the runs per time step."""
     fig, axes = plt.subplots(len(panels), 2, figsize=(PAGE, 1.2 * len(panels) + 0.3), squeeze=False,
                              width_ratios=[1.0, 1.6])

@@ -1,4 +1,4 @@
-"""Figure 8 and Tables 3, 4 and 5: propagation, completion and the cost-free reduction in B&B, and the node QP solver."""
+"""Figure 7 and Tables 3, 4 and 5: propagation, completion and the cost-free reduction in B&B, and the node QP solver."""
 
 from mibnb.benchmarks import BENCHMARKS
 from mibnb.bnb.config import BnBConfig
@@ -23,7 +23,7 @@ def total(runs: list[dict], key: str) -> float:
 def main():
     runs = {benchmark: shared_runs(benchmark) for benchmark in TITLES}
 
-    # Figure 8: the components with Gurobi QP, and the cost-free reduction with DQP
+    # Figure 7: the components with Gurobi QP, and the cost-free reduction with DQP
     panels = {}
     for benchmark, title in TITLES.items():
         form = PROPAGATION[benchmark]

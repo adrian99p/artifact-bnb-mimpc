@@ -1,4 +1,4 @@
-"""Figures 4 and 5: the optimal trajectories of the benchmark instances, and Table 2: their sizes."""
+"""Figure 4: the optimal trajectories of the benchmark instances, and Table 2: their sizes."""
 
 import numpy as np
 
@@ -38,12 +38,12 @@ def sizes(miqp: MIQP, dt: float) -> dict[str, object]:
 
 
 def main():
-    # Figure 4: obstacle avoidance, every instance solved by Gurobi MIQP
+    # Figure 4(a): obstacle avoidance, every instance solved by Gurobi MIQP
     oa = [ObstacleAvoidance(seed=seed).instance() for seed in SEEDS]
     oa_solutions = [solve_with_gurobi(miqp).z for miqp in oa]
     save(benchmarks.obstacle_avoidance(oa[0], oa_solutions), "4_benchmarks_obstacle_avoidance.pdf")
 
-    # Figure 5: soft walls, every instance solved by Gurobi MIQP
+    # Figure 4(b): soft walls, every instance solved by Gurobi MIQP
     sw = [SoftWalls(seed=seed).instance() for seed in SEEDS]
     sw_solutions = [solve_with_gurobi(miqp).z for miqp in sw]
     save(benchmarks.soft_walls(sw[0], sw_solutions), "4_benchmarks_soft_walls.pdf")

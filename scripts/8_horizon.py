@@ -1,4 +1,4 @@
-"""Figure 10: runtime against the prediction horizon of B&B without components, with propagation and completion, and
+"""Figure 9: runtime against the prediction horizon of B&B without components, with propagation and completion, and
 with propagation and the reduction, against Gurobi MIQP."""
 
 from mibnb.benchmarks import BENCHMARKS

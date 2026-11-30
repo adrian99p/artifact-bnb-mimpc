@@ -1,4 +1,4 @@
-"""Figure 11 and Table 7: solve times along closed-loop trajectories of Gurobi MIQP and of B&B without components,
+"""Figure 10 and Table 7: solve times along closed-loop trajectories of Gurobi MIQP and of B&B without components,
 with propagation and completion, and with propagation and the reduction, every sampled MIQP solved from scratch."""
 
 from math import isclose
@@ -63,7 +63,7 @@ def main():
         names = {"Gurobi MIQP": "gurobi", **{label: config.name for label, config in configs.items()}}
         panels[title] = ({label: runs[name] for label, name in names.items()}, PERIODS[benchmark])
 
-    # Figure 11: the distribution of the solve times, and their median per time step
+    # Figure 10: the distribution of the solve times, and their median per time step
     save(runtimes.closed_loop(panels, SERIES), "9_closed_loop.pdf")
 
     # Table 7: median and largest solve time, and the share of instants solved within the sampling period

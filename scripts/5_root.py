@@ -1,4 +1,4 @@
-"""Figures 6 and 7: artifact and genuine fractions at the root of the benchmarks, per QP solver and component."""
+"""Figures 5 and 6: artifact and genuine fractions at the root of the benchmarks, per QP solver and component."""
 
 from dataclasses import replace
 
@@ -25,7 +25,7 @@ DUAL_SIMPLEX = {"Method": 1}
 FRAC_TOL = 1e-5             # A binary is fractional if it is farther than this from 0 and 1
 CLASSIFY_TOL = 1e-9         # Relative rise of the root bound that makes a group genuine
 
-# Figure 6: the obstacle-avoidance start (at rest, just left of obstacle 1), and the rows of the heatmaps
+# Figure 5: the obstacle-avoidance start (at rest, just left of obstacle 1), and the rows of the heatmaps
 OA_X0 = np.array([3.8, 3.8, 0.0, 0.0, 0.0])
 OA_ROWS = list(range(1 + 4 * len(OBSTACLES)))
 OA_LABELS = ["Arrival", *[f"O{k + 1}-{side}" for k in range(len(OBSTACLES)) for side in "LRBA"]]
@@ -86,7 +86,7 @@ def counts(C: np.ndarray) -> tuple[int, int]:
 
 
 def example(miqp: MIQP, rows: list[int]) -> dict:
-    """Figure 6 for one instance: the root by Gurobi QP, with propagation, and with propagation and completion."""
+    """Figure 5 for one instance: the root by Gurobi QP, with propagation, and with propagation and completion."""
     propagated = propagate(miqp)
     completion = ArtifactCompletion(propagated)
     artifact = artifacts(miqp, completion.groups)
@@ -104,7 +104,7 @@ def example(miqp: MIQP, rows: list[int]) -> dict:
 
 
 def statistics(benchmark) -> list[dict]:
-    """Figure 7 for one benchmark: the fractional binaries at the root of every instance, per solver and stage."""
+    """Figure 6 for one benchmark: the fractional binaries at the root of every instance, per solver and stage."""
     records = []
     for seed in SEEDS:
         miqp = benchmark(seed=seed).instance()
@@ -127,14 +127,14 @@ def statistics(benchmark) -> list[dict]:
 
 
 def main():
-    # Figure 6: the root of one instance per benchmark, by Gurobi QP
+    # Figure 5: the root of one instance per benchmark, by Gurobi QP
     oa = ObstacleAvoidance(seed=0).problem(OA_X0)
     sw = SoftWalls(seed=0).instance()
     fig = root.root((oa, example(oa, OA_ROWS), OA_LABELS, OA_SEPARATORS),
                     (sw, example(sw, SW_ROWS), SW_LABELS, SW_SEPARATORS), "Gurobi QP")
     save(fig, "5_root.pdf")
 
-    # Figure 7: over all instances, per QP solver and component
+    # Figure 6: over all instances, per QP solver and component
     panels = {"Obstacle avoidance": statistics(ObstacleAvoidance), "Soft walls": statistics(SoftWalls)}
     save(root.statistics(panels, SOLVERS, STAGES), "5_root_statistics.pdf")
 

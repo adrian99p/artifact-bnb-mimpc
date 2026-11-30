@@ -1,4 +1,4 @@
-"""Figure 9 and Table 6: every branching rule and node selection without components, with propagation and completion,
+"""Figure 8 and Table 6: every branching rule and node selection without components, with propagation and completion,
 and with propagation and the reduction, against Gurobi MIQP and BnB-DAQP."""
 
 from itertools import product
@@ -30,7 +30,7 @@ def main():
     runs = {TITLES[b]: labelled(shared_runs(b), PROPAGATION[b]) for b in TITLES}
     cells = {(b, s): tuple(f"{b}-{s} {variant}" for variant in VARIANTS) for b, s in product(BRANCHING, SELECTION)}
 
-    # Figure 9: runtimes of every rule and selection, with the reference solvers on the left
+    # Figure 8: runtimes of every rule and selection, with the reference solvers on the left
     references = {"Gurobi\nMIQP": ("gurobi", BLUE), "BnB-\nDAQP": ("bnb-daqp", RED)}
     save(runtimes.grid(runs, cells, references), "7_branching_selection.pdf")
 

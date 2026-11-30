@@ -1,4 +1,4 @@
-"""Figures 6 and 7: the root relaxation of one instance per benchmark, and the fractional binaries at the root."""
+"""Figures 5 and 6: the root relaxation of one instance per benchmark, and the fractional binaries at the root."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -116,7 +116,7 @@ def _soft_walls(sub, miqp: MIQP, res: dict, labels: list[str], separators: list[
 
 
 def root(oa: tuple, sw: tuple, solver: str) -> plt.Figure:
-    """Figure 6, one row per benchmark; oa, sw: (miqp, result, row labels, separators)."""
+    """Figure 5, one row per benchmark; oa, sw: (miqp, result, row labels, separators)."""
     fig = plt.figure(figsize=(PAGE + 0.2, 4.6))
     top, bottom = fig.subfigures(2, 1, height_ratios=[1.0, 0.8], hspace=0.04)
     _obstacle_avoidance(top, *oa)
@@ -136,7 +136,7 @@ def root(oa: tuple, sw: tuple, solver: str) -> plt.Figure:
 
 
 def statistics(panels: dict[str, list[dict]], solvers: dict[str, str], stages: list[str]) -> plt.Figure:
-    """Figure 7: mean fractional binaries at the root by class, per solver and stage; one panel per benchmark."""
+    """Figure 6: mean fractional binaries at the root by class, per solver and stage; one panel per benchmark."""
     stack = [("genuine", GENUINE), ("artifact", ARTIFACT), ("cost", COST)]
     fig, axes = plt.subplots(len(panels), 1, figsize=(COLUMN, 3.0))
     for k, (ax, (name, records)) in enumerate(zip(axes, panels.items())):

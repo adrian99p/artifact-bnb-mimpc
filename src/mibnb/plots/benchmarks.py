@@ -1,4 +1,4 @@
-"""Figures 4 and 5: the optimal trajectories of the benchmark instances."""
+"""Figure 4: the optimal trajectories of the benchmark instances."""
 
 import matplotlib.pyplot as plt
 import numpy as np
