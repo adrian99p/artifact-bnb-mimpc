@@ -29,6 +29,7 @@ def _axes(ax: plt.Axes) -> None:
 def _solvers(ax: plt.Axes, d1: dict[str, np.ndarray], targets: np.ndarray, title: str) -> None:
     """The d1 each QP solver returns at x* = target, over the integral optima and the artifact and genuine regions."""
     _axes(ax)
+    ax.set_xlabel(r"Reference $x^\mathrm{ref}$")    # The swept quantity; the relaxed optimum has x = x^ref
     ax.grid(axis="y", color=ZONE, lw=0.8)
     ax.set_title(title)
     # Integral optima, wide bands under the curves: a curve on them closes the node, a curve off them is branched on
@@ -68,7 +69,7 @@ def artifact_example(returned: dict[str, np.ndarray], completed: dict[str, np.nd
         lo, hi = max(0.0, (1 - x) / M), min(1.0, (M - 1 - x) / M)
         left.plot([x, x], [lo, hi], color=color, lw=2, solid_capstyle="butt", zorder=4)
         handles.append(Line2D([], [], color=color, lw=2,
-                              label=rf"$x = {x:g}$: $\delta_1 \in [{lo:.2g}, {hi:.2g}]$ ({kind})"))
+                              label=rf"$x^\mathrm{{ref}} = {x:g}$: $\delta_1 \in [{lo:.2g}, {hi:.2g}]$ ({kind})"))
     left_fig.legend(handles=handles, loc="outside upper center", ncols=2, handlelength=1.2, handletextpad=0.5,
                     columnspacing=0.8)
 
